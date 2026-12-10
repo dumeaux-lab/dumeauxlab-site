@@ -738,7 +738,13 @@ function PeoplePage({ team = [] }) {
       <div className="section-pad" style={{ padding: "40px 40px 32px" }}>
         <div style={{ fontFamily: MONO, fontSize: 9.5, letterSpacing: 2, textTransform: "uppercase", color: MUTED, marginBottom: 20 }}>Current trainees & research staff</div>
         <div className="team-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 48px" }}>
-          {team.filter((t) => !t.alum && t.role !== "Principal Investigator").map((t, i) =>
+          {team
+            .filter((t) => !t.alum && t.role !== "Principal Investigator")
+            // Order by role (staff & postdocs → PhD → MSc → undergrads), then year joined.
+            .map((t) => ({ t, r: /postdoc|technician|research associate|staff/i.test(t.role) ? 0 : /^PhD/i.test(t.role) ? 1 : /^MSc/i.test(t.role) ? 2 : 3 }))
+            .sort((a, b) => (a.r - b.r) || (a.t.joined - b.t.joined))
+            .map(({ t }) => t)
+            .map((t, i) =>
           <div key={i} onClick={() => setSelected(t)} style={{ display: "grid", gridTemplateColumns: "64px 1fr auto", alignItems: "center", gap: 16, padding: "14px 0", borderTop: `1px solid ${RULE}`, cursor: "pointer" }}>
               <TeamAvatar member={t} style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover", flexShrink: 0 }} />
               <div>

@@ -581,7 +581,7 @@ function PIPage() {
         <div style={{ fontFamily: MONO, fontSize: 9.5, letterSpacing: 2, textTransform: "uppercase", color: WP }}>Funding (past 5 years)</div>
         <div>
           {[
-          { year: "2026–2028", role: "Principal Applicant", funder: "CIHR Project grant", title: "Validation and commercialization of a male fertility diagnostic: HisTurn, a precision health approach to diagnosing and treating infertility (NPI: Sarah Kimmins)" },
+          { year: "2026–2028", role: "Co-applicant", funder: "CIHR Project grant", title: "Validation and commercialization of a male fertility diagnostic: HisTurn, a precision health approach to diagnosing and treating infertility (NPI: Sarah Kimmins)" },
           { year: "2026", role: "Principal Applicant", funder: "Verspeeten Family Cancer Centre Catalyst Grant", title: "Translating tumor–immune biology into predictive tools for HER2-positive breast cancer" },
           { year: "2024–2029", role: "Principal Applicant", funder: "NSERC Operating Grant", title: "Computational and genomic approaches for the characterization of host-adapted microbial communities" },
           { year: "2023–2025", role: "Principal Applicant", funder: "Cancer Research Society / CIHR-ICR", title: "High-resolution mapping of cancer immunity to predict response to therapy in HER2-positive breast cancer patients" },

@@ -729,7 +729,8 @@ function PeoplePage({ team = [] }) {
           </div>
           <p style={{ fontSize: 14, lineHeight: 1.6, color: MUTED, maxWidth: 800 }}>Assistant Professor, Dept. of Anatomy & Cell Biology, Schulich School of Medicine & Dentistry, Western University; cross-appointed in Biochemistry and Oncology. Affiliate Scientist, London Health Sciences Centre Research Institute & Children's Health Research Institute. PhD in molecular epidemiology (Tromsø / Paris-Sud XI). Previously Research Scientist at McGill, Concordia, and UiT. Works at the boundary of epidemiology, single-cell genomics, and computational biology.</p>
           <div style={{ display: "flex", gap: 14, marginTop: 10, fontFamily: MONO, fontSize: 10, color: WP }}>
-            {["Google Scholar →", "GitHub →", "Bluesky →", "CV (PDF) →"].map((l) => <span key={l} style={{ cursor: "pointer" }}>{l}</span>)}
+            {[["Google Scholar", "https://scholar.google.com/citations?user=bUlQRqMAAAAJ"], ["GitHub", "https://github.com/vdumeaux"], ["Bluesky", "https://bsky.app/profile/vdumeaux.bsky.social"], ["Full profile", "/pi/"]].map(([l, h]) =>
+              <a key={l} href={h} onClick={(e) => e.stopPropagation()} {...(h.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} style={{ color: WP, textDecoration: "none" }}>{l} →</a>)}
           </div>
         </div>
       </div>

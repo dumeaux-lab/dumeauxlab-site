@@ -22,6 +22,9 @@
 /pages/           /news/        301
 /misc             /            301
 /misc/            /            301
+# Old site's CV page (Search Console 404, Dec 2026) → PI page.
+/cv               /pi/          301
+/cv/              /pi/          301
 # Conventional sitemap path → our actual sitemap index.
 /sitemap.xml      /sitemap-index.xml   301
 # /contact, /papers, /research, /software, /team — slugs unchanged, no rule needed.
